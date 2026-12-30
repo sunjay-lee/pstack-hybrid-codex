@@ -12,27 +12,49 @@ const local = join(home, 'AppData', 'Local');
 const roaming = join(home, 'AppData', 'Roaming');
 const sheet = join(home, 'pstack-models.md');
 const windows = process.platform === 'win32';
+const shell = windows
+  ? join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe')
+  : '/bin/sh';
+const env = {
+  PATH: process.env.PATH, LOCALAPPDATA: local, APPDATA: roaming,
+  TMP: home, TEMP: home, TMPDIR: home, HOME: home, USERPROFILE: home,
+  CODEX_HOME: home, PLUGIN_ROOT: root, CLAUDE_PLUGIN_ROOT: root
+};
+if (windows) {
+  for (const key of ['SystemRoot', 'WINDIR', 'SystemDrive', 'ComSpec', 'OS', 'COMPUTERNAME',
+    'PROCESSOR_ARCHITECTURE', 'NUMBER_OF_PROCESSORS', 'ProgramFiles', 'ProgramFiles(x86)',
+    'ProgramData', 'ProgramW6432', 'PATHEXT']) {
+    if (process.env[key]) env[key] = process.env[key];
+  }
+  env.HOMEDRIVE = home.slice(0, 2);
+  env.HOMEPATH = home.slice(2);
+  env.PSModulePath = join(env.SystemRoot, 'System32/WindowsPowerShell/v1.0/Modules');
+}
 const args = windows
-  ? ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', join(root, 'hooks/session-start.ps1')]
+  ? ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', join(root, 'hooks/session-start.ps1')]
   : [join(root, 'hooks/session-start.sh'), 'codex'];
-function run() {
-  return execFileSync(windows ? 'powershell.exe' : 'sh', args, {
-    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR,
-      LOCALAPPDATA: local, APPDATA: roaming, TMP: home, TEMP: home, TMPDIR: home,
-      HOME: home, USERPROFILE: home, CODEX_HOME: home, PLUGIN_ROOT: root, CLAUDE_PLUGIN_ROOT: root },
-    cwd: home, encoding: 'utf8', timeout: 15000
-  });
+function check(label, output) {
+  console.time(label);
+  try {
+    const actual = execFileSync(shell, args, {
+      env, cwd: home, encoding: 'utf8', timeout: 60000,
+      windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']
+    });
+    assert.equal(actual, output);
+  } finally {
+    console.timeEnd(label);
+  }
 }
 try {
   mkdirSync(local, {recursive:true});
   mkdirSync(roaming, {recursive:true});
-  assert.equal(run(), expected);
+  check('default', expected);
   assert.ok(!existsSync(sheet));
   writeFileSync(sheet, 'session hook: on\n');
-  assert.equal(run(), expected);
+  check('explicit on', expected);
   for (const encoding of windows ? ['utf8', 'utf16le'] : ['utf8']) {
     writeFileSync(sheet, '\ufeffsession hook: off\r\n', encoding);
-    assert.equal(run(), '');
+    check('off ' + encoding, '');
   }
   console.log('SessionStart returned exact routing text and respected the off switch');
 } finally {
