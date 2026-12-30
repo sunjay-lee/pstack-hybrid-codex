@@ -10,7 +10,11 @@ Try that prompt on the [todo example](examples/todo-app). For a control, ask whi
 
 ## Install
 
-Use a Codex CLI with `plugin marketplace add` and `plugin add`. The Windows CLI used for local validation was `0.180.0-alpha.5.1`. Git is required for the repository install. No Cursor source, global rule edits or Superpowers installation is required.
+Choose **one source**. Both packages contain the same 60 skills and optional hook. Neither requires a Cursor marketplace, global routing rules or Superpowers.
+
+**Personal account.** If your account supports plugin uploads, [import the single-plugin ZIP](docs/installation.md#personal-account). Check for the plugin in your other Codex environments before installing anything there. Review hook trust in each environment. Git pushes do not update a manually imported copy.
+
+**Git marketplace.** Use Git and a Codex CLI that supports these commands.
 
 ```sh
 codex plugin marketplace add sunjay-lee/pstack-hybrid-codex --ref main
@@ -31,7 +35,7 @@ Individual skills remain available without hook approval. To pause routing, add 
 | --- | --- |
 | How the plugin works | [Architecture](docs/architecture.md) and [skill guide](plugins/pstack-codex/docs/guide/README.md) |
 | Troubleshooting, rollback and removal | [Installation guide](docs/installation.md) |
-| Windows checks, historical model trials and limits | [Validation](docs/benchmarks.md) |
+| Account sync, model comparisons and Superpowers | [Validation and limits](docs/benchmarks.md) |
 | Build, test and update | [Contributing](CONTRIBUTING.md) and [upstream updates](docs/upstream-sync.md) |
 | Permissions and reporting | [Security](SECURITY.md) |
 

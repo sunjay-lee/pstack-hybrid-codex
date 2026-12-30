@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Build a single-plugin ZIP for personal import alongside the offline marketplace. CI compares the two packages, including hook permissions and both manifests.
+- Document switching sources, reviewing hook trust and updating a manually imported copy.
+- Record the 1.1.0 account checks on Windows and WSL Ubuntu and the Windows model comparison with the 1.0.0 pilot and Superpowers. The installed skills and hook are unchanged.
+
 ## 1.1.0
 
 - Ship a Git marketplace named `pstack-hybrid` with a single `pstack-codex` plugin.
