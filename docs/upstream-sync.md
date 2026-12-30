@@ -36,4 +36,5 @@ git diff --no-index -- plugins/pstack-codex .candidate/plugin
 
 3. On a working branch, apply the reviewed tree under `plugins/pstack-codex` and save the reviewed lock as `tools/sources.lock.json`. Account for removed files. Keep the executable bit on shell scripts. Update the source notices, version and release notes together.
 4. Run the [local checks](../CONTRIBUTING.md) and the isolated installation. If routing changed, repeat the [model trials](benchmarks.md) before making new performance claims.
-5. After review, tag the tested commit and attach the offline ZIP and checksums to a release. For rollback use the previous verified tag or saved marketplace. Review hook trust again.
+5. [Build and compare both packages](../CONTRIBUTING.md#build-the-packages). When publishing a release, tag the reviewed commit and attach both ZIPs and `SHA256SUMS.txt`. Use the repository build for distribution. Keep private account exports out of the release.
+6. Update a manually uploaded account copy separately through its existing plugin entry. Check the version, audience, skill count and hook status in a new session. For rollback, keep the last verified ZIP or Git ref and follow the [installation guide](installation.md#update-or-remove).

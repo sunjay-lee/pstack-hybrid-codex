@@ -1,4 +1,4 @@
-name: Build offline marketplace
+name: Build plugin packages
 on:
   workflow_dispatch:
 
@@ -17,17 +17,17 @@ jobs:
         with:
           node-version: 24
       - run: node tests/hooks.mjs
-      - name: Build and verify the ZIP
+      - name: Build and check the offline marketplace
         shell: pwsh
         run: |
           ./tools/Build.ps1 -OutDir ./dist
           $zip = Get-Item ./dist/*.zip
-          $expected = (Get-Content ./dist/SHA256SUMS.txt).Split(' ')[0]
-          if ((Get-FileHash -LiteralPath $zip.FullName).Hash -ne $expected) { throw 'Checksum mismatch' }
           [IO.Compression.ZipFile]::ExtractToDirectory($zip.FullName, "$PWD/unpacked")
           node tests/validate.mjs "$PWD/unpacked"
+      - run: python tools/build_account.py ./dist
+      - run: python tests/packages.py ./dist
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: offline-marketplace
+          name: pstack-packages
           path: dist/
           if-no-files-found: error

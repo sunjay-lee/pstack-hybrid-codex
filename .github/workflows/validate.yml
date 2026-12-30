@@ -22,7 +22,11 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-      - run: node tests/validate.mjs
+      - name: Validate sources and build the offline marketplace
+        shell: pwsh
+        run: ./tools/Build.ps1 -OutDir ./dist
+      - run: python tools/build_account.py ./dist
+      - run: python tests/packages.py ./dist
       - run: node tests/hooks.mjs
       - run: node --test
         working-directory: examples/todo-app
