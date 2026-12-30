@@ -90,7 +90,7 @@ $manifest.extensions.'com.openai'.interface = @{
     shortDescription='Engineering skills and optional automatic routing'
 }
 $files['plugin.json'].data = $Utf8.GetBytes((ConvertTo-CanonicalJson $manifest))
-$files['README.md'].data = [IO.File]::ReadAllBytes("$PSScriptRoot/plugin-readme.md")
+$files['README.md'].data = [IO.File]::ReadAllBytes("$PSScriptRoot/plugin-readme.md.in")
 
 # Keep runtime dependencies and the linked text guide. Raw logs, art, upstream
 # installation instructions and unrelated repository files stay outside the package.

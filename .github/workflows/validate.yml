@@ -1,0 +1,33 @@
+name: Validate
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: node tests/validate.mjs
+      - run: node tests/hooks.mjs
+      - run: node --test
+        working-directory: examples/todo-app
+      - name: Check the bundled example
+        shell: bash
+        run: |
+          node examples/todo-app/build.mjs
+          git diff --exit-code -- examples/todo-app

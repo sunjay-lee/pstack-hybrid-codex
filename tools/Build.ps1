@@ -11,7 +11,7 @@ if ($LASTEXITCODE) { throw 'Validation failed' }
 
 # Package only the Git index. Ignore local logs, temporary files, and untracked content.
 $paths = @('.agents/plugins/marketplace.json','plugins/pstack-codex','LICENSE',
-           'THIRD_PARTY_NOTICES.md','docs/offline.md','tools/sources.lock.json')
+           'THIRD_PARTY_NOTICES.md','OFFLINE.md','tools/sources.lock.json')
 $entries = @(git -C $root -c core.quotepath=false ls-files --stage -- @paths)
 if ($LASTEXITCODE -or !$entries.Count) { throw 'A Git checkout with tracked plugin sources is required' }
 $files = @{}
@@ -32,7 +32,7 @@ foreach ($entry in $entries) {
         $hasher.AppendData($data)
         if ([Convert]::ToHexString($hasher.GetHashAndReset()) -ne $oid) { throw "Stage changes before building: $name" }
     } finally { $hasher.Dispose() }
-    if ($name -eq 'docs/offline.md') { $name='README.md' }
+    if ($name -eq 'OFFLINE.md') { $name='README.md' }
     $files[$name] = @{data=$data;exec=$exec}
 }
 foreach ($name in '.agents/plugins/marketplace.json','LICENSE','THIRD_PARTY_NOTICES.md','README.md',
