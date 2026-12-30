@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack-codex",
+  "version": "1.1.0",
+  "description": "Engineering workflows for Codex with a reviewable SessionStart routing hook.",
+  "author": {
+    "name": "Pstack Hybrid community maintainers"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "pstack",
+    "skills",
+    "development"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "Pstack Hybrid for Codex",
+        "shortDescription": "Engineering skills and optional automatic routing"
+      }
+    }
+  }
+}

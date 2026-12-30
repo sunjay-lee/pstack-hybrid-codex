@@ -1,0 +1,16 @@
+/dist/
+/.upstream/
+/.candidate/
+**/node_modules/
+**/.env
+**/.env.*
+**/.codex/
+**/__pycache__/
+.DS_Store
+Thumbs.db
+*.zip
+*.log
+*.pem
+*.key
+auth.json
+config.toml
